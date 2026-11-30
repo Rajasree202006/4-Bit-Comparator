@@ -1,0 +1,92 @@
+DESIGN CODE
+
+
+// Code your design here
+module comparator4bit(
+    input [3:0] A,
+    input [3:0] B,
+    output reg greater,
+    output reg lesser,
+    output reg equal
+);
+
+always @(*) begin
+
+    if (A > B) begin
+        greater = 1;
+        equal = 0;
+        lesser = 0;
+    end
+
+    else if (A == B) begin
+        greater = 0;
+        equal = 1;
+        lesser = 0;
+    end
+
+    else begin
+        greater = 0;
+        equal = 0;
+        lesser = 1;
+    end
+
+end
+
+endmodule
+
+
+
+TESTBENCH  CODE
+
+
+// Code your testbench here
+// or browse Examples
+
+module comparator4bit_tb;
+
+reg [3:0] A;
+reg [3:0] B;
+
+wire greater;
+wire lesser;
+wire equal;
+
+
+comparator4bit uut (
+    .A(A),
+    .B(B),
+    .greater(greater),
+    .lesser(lesser),
+    .equal(equal)
+);
+
+initial begin
+
+    $dumpfile("dump.vcd");
+    $dumpvars(0, comparator4bit_tb);
+
+    
+    A = 4'b1010; B = 4'b0101;
+    #10;
+
+    
+    A = 4'b0011; B = 4'b0110;
+    #10;
+
+    
+    A = 4'b1010; B = 4'b1010;
+    #10;
+
+    
+    A = 4'b1111; B = 4'b0001;
+    #10;
+
+    
+    A = 4'b0010; B = 4'b1100;
+    #10;
+
+    $finish;
+
+end
+
+endmodule
